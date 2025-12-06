@@ -1,0 +1,77 @@
+﻿@model GestionCitasMedicas.Models.Cita
+@{
+    ViewBag.Title = "Detalle de Cita";
+}
+
+<h2>@ViewBag.Title</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Información de la Cita</h3>
+            </div>
+            <div class="panel-body">
+                <dl class="dl-horizontal">
+                    <dt>Paciente:</dt>
+                    <dd>@Model.NombrePaciente</dd>
+
+                    <dt>Doctor:</dt>
+                    <dd>@Model.NombreDoctor</dd>
+
+                    <dt>Especialidad:</dt>
+                    <dd>@Model.EspecialidadDoctor</dd>
+
+                    <dt>Fecha y Hora:</dt>
+                    <dd>@Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt>Motivo:</dt>
+                    <dd>@Model.Motivo</dd>
+
+                    <dt>Estado:</dt>
+                    <dd>
+                        @if (Model.Estado == "Programada")
+                        {
+                            <span class="label label-primary">@Model.Estado</span>
+                        }
+                        else if (Model.Estado == "Finalizada")
+                        {
+                            <span class="label label-success">@Model.Estado</span>
+                        }
+                        else
+                        {
+                            <span class="label label-danger">@Model.Estado</span>
+                        }
+                    </dd>
+
+                    <dt>Monto a Pagar:</dt>
+                    <dd>$@Model.MontoPagar.Value.ToString("N0")</dd>
+
+                    <dt>Pagada:</dt>
+                    <dd>
+                        @if (Model.Pagada)
+                        {
+                            <span class="label label-success">Sí</span>
+                        }
+                        else
+                        {
+                            <span class="label label-warning">No</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="panel-footer">
+                @if (Model.Estado == "Programada")
+                {
+                    using (Html.BeginForm("FinalizarCita", "Doctor", new { id = Model.CitaId }, FormMethod.Post, new { style = "display:inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success" onclick="return confirm('¿Está seguro de finalizar esta cita?')">Finalizar Cita</button>
+                    }
+                }
+                @Html.ActionLink("Volver al Panel", "Index", null, new { @class = "btn btn-default" })
+            </div>
+        </div>
+    </div>
+</div>

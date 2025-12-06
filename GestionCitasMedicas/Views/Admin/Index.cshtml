@@ -1,0 +1,118 @@
+﻿@model IEnumerable<GestionCitasMedicas.Models.Cita>
+@{
+    ViewBag.Title = "Panel de Administrador";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Bienvenido, @ViewBag.Username</h2>
+        <p class="lead">Panel de Administración - Gestión de Citas Médicas</p>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Gestión de Doctores</h3>
+            </div>
+            <div class="panel-body">
+                <p>Administrar doctores del sistema</p>
+                @Html.ActionLink("Crear Doctor", "CrearDoctor", null, new { @class = "btn btn-success btn-block" })
+                @Html.ActionLink("Listar Doctores", "ListarDoctores", null, new { @class = "btn btn-info btn-block" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                <h3 class="panel-title">Gestión de Pacientes</h3>
+            </div>
+            <div class="panel-body">
+                <p>Administrar pacientes del sistema</p>
+                @Html.ActionLink("Crear Paciente", "CrearPaciente", null, new { @class = "btn btn-success btn-block" })
+                @Html.ActionLink("Listar Pacientes", "ListarPacientes", null, new { @class = "btn btn-info btn-block" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <h3 class="panel-title">Estadísticas</h3>
+            </div>
+            <div class="panel-body">
+                <p>Total de Citas: <strong>@Model.Count()</strong></p>
+                <p>Programadas: <strong>@Model.Count(c => c.Estado == "Programada")</strong></p>
+                <p>Finalizadas: <strong>@Model.Count(c => c.Estado == "Finalizada")</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <h3 class="panel-title">Sesión</h3>
+            </div>
+            <div class="panel-body">
+                <p>Usuario: <strong>@ViewBag.Username</strong></p>
+                @Html.ActionLink("Cerrar Sesión", "Logout", "Account", null, new { @class = "btn btn-danger btn-block" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h3>Todas las Citas del Sistema</h3>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Doctor</th>
+                    <th>Especialidad</th>
+                    <th>Fecha y Hora</th>
+                    <th>Estado</th>
+                    <th>Pagada</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cita in Model)
+                {
+                    <tr>
+                        <td>@cita.NombrePaciente</td>
+                        <td>@cita.NombreDoctor</td>
+                        <td>@cita.EspecialidadDoctor</td>
+                        <td>@cita.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (cita.Estado == "Programada")
+                            {
+                                <span class="label label-primary">@cita.Estado</span>
+                            }
+                            else if (cita.Estado == "Finalizada")
+                            {
+                                <span class="label label-success">@cita.Estado</span>
+                            }
+                            else
+                            {
+                                <span class="label label-danger">@cita.Estado</span>
+                            }
+                        </td>
+                        <td>
+                            @if (cita.Pagada)
+                            {
+                                <span class="label label-success">Sí</span>
+                            }
+                            else
+                            {
+                                <span class="label label-warning">No</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

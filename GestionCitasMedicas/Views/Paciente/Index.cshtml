@@ -1,0 +1,138 @@
+﻿@model IEnumerable<GestionCitasMedicas.Models.Cita>
+@{
+    ViewBag.Title = "Panel de Paciente";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Bienvenido, @ViewBag.Username</h2>
+        <p class="lead">Panel del Paciente - Mis Citas Médicas</p>
+        <hr />
+    </div>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        @TempData["Mensaje"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            @Html.ActionLink("Programar Nueva Cita", "ProgramarCita", null, new { @class = "btn btn-primary btn-lg" })
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <h3 class="panel-title">Mis Citas</h3>
+            </div>
+            <div class="panel-body">
+                @if (Model != null && Model.Any())
+                {
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Especialidad</th>
+                                <th>Fecha y Hora</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                                <th>Monto</th>
+                                <th>Pagada</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var cita in Model)
+                            {
+                                <tr>
+                                    <td>@cita.NombreDoctor</td>
+                                    <td>@cita.EspecialidadDoctor</td>
+                                    <td>@cita.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@cita.Motivo</td>
+                                    <td>
+                                        @if (cita.Estado == "Programada")
+                                        {
+                                            <span class="label label-primary">@cita.Estado</span>
+                                        }
+                                        else if (cita.Estado == "Finalizada")
+                                        {
+                                            <span class="label label-success">@cita.Estado</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="label label-danger">@cita.Estado</span>
+                                        }
+                                    </td>
+                                    <td>$@cita.MontoPagar.Value.ToString("N0")</td>
+                                    <td>
+                                        @if (cita.Pagada)
+                                        {
+                                            <span class="label label-success">Sí</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="label label-warning">No</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (cita.Estado == "Programada")
+                                        {
+                                            @Html.ActionLink("Reprogramar", "ReprogramarCita", new { id = cita.CitaId }, new { @class = "btn btn-sm btn-warning" })
+
+                                            using (Html.BeginForm("CancelarCita", "Paciente", new { id = cita.CitaId }, FormMethod.Post, new { style = "display:inline" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Está seguro de cancelar esta cita?')">Cancelar</button>
+                                            }
+
+                                            if (!cita.Pagada)
+                                            {
+                                                using (Html.BeginForm("PagarCita", "Paciente", new { id = cita.CitaId }, FormMethod.Post, new { style = "display:inline" }))
+                                                {
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('¿Confirmar pago de $' + @cita.MontoPagar.Value.ToString("N0") + '?')">Pagar</button>
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin acciones</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted">No tiene citas registradas.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            @Html.ActionLink("Cerrar Sesión", "Logout", "Account", null, new { @class = "btn btn-danger" })
+        </p>
+    </div>
+</div>

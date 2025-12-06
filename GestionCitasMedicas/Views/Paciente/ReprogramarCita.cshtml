@@ -1,0 +1,73 @@
+﻿@model GestionCitasMedicas.Models.Cita
+@{
+    ViewBag.Title = "Reprogramar Cita";
+}
+
+<h2>@ViewBag.Title</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        @using (Html.BeginForm("ReprogramarCita", "Paciente", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.CitaId)
+            @Html.HiddenFor(m => m.PacienteId)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                <label class="control-label col-md-3">Paciente:</label>
+                <div class="col-md-9">
+                    <p class="form-control-static">@Model.NombrePaciente</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.DoctorId, "Seleccione un Doctor", new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.DropDownList("DoctorId", (SelectList)ViewBag.Doctores, "-- Seleccione --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.DoctorId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.FechaHora, "Nueva Fecha y Hora", new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.TextBoxFor(m => m.FechaHora, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+                    @Html.ValidationMessageFor(m => m.FechaHora, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Motivo, new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.TextAreaFor(m => m.Motivo, new { @class = "form-control", rows = "4" })
+                    @Html.ValidationMessageFor(m => m.Motivo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-3 col-md-9">
+                    <button type="submit" class="btn btn-warning">Reprogramar Cita</button>
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <div class="alert alert-warning">
+            <h4>Datos actuales de la cita:</h4>
+            <ul>
+                <li><strong>Doctor:</strong> @Model.NombreDoctor</li>
+                <li><strong>Especialidad:</strong> @Model.EspecialidadDoctor</li>
+                <li><strong>Fecha actual:</strong> @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</li>
+                <li><strong>Motivo actual:</strong> @Model.Motivo</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

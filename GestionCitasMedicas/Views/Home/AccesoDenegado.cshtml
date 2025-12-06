@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Acceso Denegado";
+}
+
+<div class="row">
+    <div class="col-md-6 col-md-offset-3 text-center">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <span class="glyphicon glyphicon-ban-circle"></span> Acceso Denegado
+                </h3>
+            </div>
+            <div class="panel-body">
+                <h2>⛔</h2>
+                <h4>No tiene permisos para acceder a esta página</h4>
+                <p class="text-muted">Su rol de usuario no tiene autorización para ver este contenido.</p>
+                <hr />
+                <p>
+                    @Html.ActionLink("Ir al Inicio", "Index", "Home", null, new { @class = "btn btn-primary" })
+                    @Html.ActionLink("Cerrar Sesión", "Logout", "Account", null, new { @class = "btn btn-default" })
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
